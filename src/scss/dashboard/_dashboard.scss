@@ -1,0 +1,42 @@
+@use 'base/variables' as v;
+@use 'base/mixins' as m;
+
+.dashboard {
+    background-color: v.$grisClaro;
+
+    @include m.tablet {
+        display: flex;
+        height: 100vh; // viewport height ( Altura de toda la pantalla )
+
+    }
+
+    .principal {
+        flex: 1;
+    }
+
+    .contenido {
+        padding: 2rem;
+
+        .nombre-pagina {
+            font-size: 3.8rem;
+            text-align: center;
+        }
+    }
+
+    .formulario {
+        // Seleccionar todos los que no sean un submit
+        input:not([type="submit"]) {
+            background-color: v.$blanco;
+        }
+        // Seleccionar solo los que sean submit
+        input[type="submit"] {
+            @include m.boton(v.$indigo, v.$blanco);
+            padding: 2rem;
+            text-transform: uppercase;
+            font-weight: bold;
+            border-radius: .5rem;
+        }
+    }
+
+
+}
